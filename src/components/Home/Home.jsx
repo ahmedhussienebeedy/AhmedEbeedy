@@ -1,5 +1,5 @@
 import React from "react";
-import cvImage from "../../assets/images/cvimage.JPG";
+import cvImage from "../../assets/images/cvImage.jpg";
 
 export default function Home() {
   return (
