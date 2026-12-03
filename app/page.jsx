@@ -3,6 +3,8 @@ import PortfolioSlider from "./PortfolioSlider";
 import portrait from "../src/assets/images/cvImage.jpg";
 import ecommerceProject from "../src/assets/images/2ecomm.jpg";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const navigation = [
   ["Services", "#services"],
   ["Selected work", "#work"],
@@ -16,7 +18,7 @@ const projects = [
     type: "Front-end development · Freelance platform",
     description:
       "An AI-powered freelance platform that helps clients find developers, designers, marketers, and media experts for their projects.",
-    image: "/AhmedEbeedy/devhub-screenshot.png",
+    image: `${basePath}/devhub-screenshot.png`,
     alt: "Dev Hub AI-powered freelance platform homepage",
     href: "https://dev-hub-frontend-one.vercel.app/",
     number: "01",
@@ -145,7 +147,7 @@ function BrandsMomPreview() {
       </div>
       <div className="brands-mom-nav">
         <Image
-          src="/AhmedEbeedy/brands-mom-logo.jpg"
+          src={`${basePath}/brands-mom-logo.jpg`}
           alt="شعار أم البراندات Brands Mom"
           width={52}
           height={50}
@@ -161,7 +163,7 @@ function BrandsMomPreview() {
         </div>
         <div className="brands-mom-photo">
           <Image
-            src="/AhmedEbeedy/brands-mom-cover.jpg"
+            src={`${basePath}/brands-mom-cover.jpg`}
             alt="إطلالة من متجر أم البراندات"
             width={1200}
             height={798}
@@ -212,7 +214,7 @@ export default function HomePage() {
             <a className="button button-primary" href="#work">
               Explore my work <ArrowIcon />
             </a>
-            <a className="text-link" href="/AhmedEbeedy/Ahmed-Ebeedy-CV.pdf.pdf" download>
+            <a className="text-link" href={`${basePath}/Ahmed-Ebeedy-CV.pdf.pdf`} download>
               Download CV <span aria-hidden="true">↓</span>
             </a>
           </div>

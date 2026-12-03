@@ -1,5 +1,7 @@
 import "./globals.css";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata = {
   title: "Ahmed Ebeedy | Front-End Developer",
   description:
@@ -11,7 +13,7 @@ export const metadata = {
     type: "website",
   },
   icons: {
-    icon: "/AhmedEbeedy/mylogo.png",
+    icon: `${basePath}/mylogo.png`,
   },
 };
 
