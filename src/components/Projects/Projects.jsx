@@ -3,7 +3,7 @@ import { Fade, Zoom } from "react-awesome-reveal";
 
 import project2 from "../../assets/images/1chat.jpg";
 import project3 from "../../assets/images/2ecomm.jpg";
-import project4 from "../../assets/images/3dash.png";
+
 
 export default function Projects() {
   const projects = [
@@ -23,22 +23,7 @@ export default function Projects() {
       image: project3,
       glow: "from-green-500 to-emerald-600",
     },
-    {
-      title: "AI Chatbot",
-      description:
-        "AI chatbot supports text & voice, handles website inquiries and smart responses.",
-      link: "#",
-      image: project2,
-      glow: "from-purple-500 to-pink-600",
-    },
-    {
-      title: "Admin Dashboard",
-      description:
-        "Dashboard with charts, tables, authentication and responsive layout.",
-      link: "https://racing-enjoy.web.app/login.html",
-      image: project4,
-      glow: "from-yellow-400 to-orange-500",
-    },  
+
   ];
 
   return (

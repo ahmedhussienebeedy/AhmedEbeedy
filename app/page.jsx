@@ -1,8 +1,7 @@
 import Image from "next/image";
+import PortfolioSlider from "./PortfolioSlider";
 import portrait from "../src/assets/images/cvImage.jpg";
-import chatProject from "../src/assets/images/1chat.jpg";
 import ecommerceProject from "../src/assets/images/2ecomm.jpg";
-import dashboardProject from "../src/assets/images/3dash.png";
 
 const navigation = [
   ["Services", "#services"],
@@ -13,14 +12,24 @@ const navigation = [
 
 const projects = [
   {
-    name: "Brands Mom",
-    type: "Next.js · E-commerce storefront",
+    name: "Dev Hub",
+    type: "Front-end development · Freelance platform",
     description:
-      "An Arabic-first storefront for mothers and children, with product discovery, category filters, and a shopping cart.",
-    image: ecommerceProject,
-    alt: "Brands Mom online storefront",
-    href: "https://brands-mom.vercel.app/",
+      "An AI-powered freelance platform that helps clients find developers, designers, marketers, and media experts for their projects.",
+    image: "/AhmedEbeedy/devhub-screenshot.png",
+    alt: "Dev Hub AI-powered freelance platform homepage",
+    href: "https://dev-hub-frontend-one.vercel.app/",
     number: "01",
+  },
+  {
+    name: "Brands Mom",
+    type: "Front-end development · Next.js",
+    description:
+      "A responsive, Arabic-first storefront I built for mothers and children, with product discovery, category filters, and a shopping cart.",
+    tools: ["Next.js", "React", "JavaScript"],
+    preview: "brands-mom",
+    href: "https://brands-mom.vercel.app/",
+    number: "02",
   },
   {
     name: "E-commerce Store",
@@ -30,27 +39,7 @@ const projects = [
     image: ecommerceProject,
     alt: "E-commerce store interface",
     href: "https://ahmedebeedy.wasmer.app/",
-    number: "02",
-  },
-  {
-    name: "Admin Dashboard",
-    type: "Front-end development",
-    description:
-      "A practical admin interface bringing key data, tables, and account tools into one clear workspace.",
-    image: dashboardProject,
-    alt: "Admin dashboard interface",
-    href: "https://racing-enjoy.web.app/login.html",
     number: "03",
-  },
-  {
-    name: "AI Chatbot",
-    type: "AI-powered experience · concept",
-    description:
-      "A concept for a conversational interface that helps visitors get useful answers through text and voice.",
-    image: chatProject,
-    alt: "Chat interface project",
-    href: "#contact",
-    number: "04",
   },
 ];
 
@@ -85,20 +74,48 @@ const services = [
   },
 ];
 
-const visualSlots = [
-  { title: "Graphic design", label: "Add a design project", style: "design-slot" },
+const creativeDepartments = [
   {
     title: "Video editing",
-    label: "Selected video projects",
-    style: "video-slot",
-    links: [
+    description: "Selected edits and video projects.",
+    variant: "video-slider",
+    slides: [
       {
         label: "Video 01",
         href: "https://drive.google.com/file/d/1ViQGjBijQXV8fGOwI1TkNG47Dg5vK7Uu/view?usp=drive_link",
+        embedUrl:
+          "https://drive.google.com/file/d/1ViQGjBijQXV8fGOwI1TkNG47Dg5vK7Uu/preview",
       },
       {
         label: "Video 02",
         href: "https://drive.google.com/file/d/1nCCxgF0IHGdDDiOrEeLR2foDMwhFQBsM/view?usp=drive_link",
+        embedUrl:
+          "https://drive.google.com/file/d/1nCCxgF0IHGdDDiOrEeLR2foDMwhFQBsM/preview",
+      },
+    ],
+  },
+  {
+    title: "Graphic design",
+    description: "Aesthetic social media posts and medical-center designs.",
+    variant: "design-slider",
+    slides: [
+      {
+        label: "Aesthetic medical social media post",
+        href: "https://www.behance.net/gallery/252652511/Aesthetic-medical-social-media-post",
+        embedUrl: "https://www.behance.net/embed/project/252652511?ilo0=1",
+        openLabel: "View on Behance",
+      },
+      {
+        label: "Aesthetic post",
+        href: "https://www.behance.net/gallery/250407471/Aesthetic-post",
+        embedUrl: "https://www.behance.net/embed/project/250407471?ilo0=1",
+        openLabel: "View on Behance",
+      },
+      {
+        label: "Book now — aesthetic medical center",
+        href: "https://www.behance.net/gallery/250655495/Book-now-aesthetic-medical-center",
+        embedUrl: "https://www.behance.net/embed/project/250655495?ilo0=1",
+        openLabel: "View on Behance",
       },
     ],
   },
@@ -108,39 +125,50 @@ function ArrowIcon() {
   return <span aria-hidden="true">↗</span>;
 }
 
-function VisualSlot({ slot }) {
-  const content = (
-    <>
-      <span className="slot-kicker">Portfolio space</span>
-      <div>
-        <p>{slot.label}</p>
-        <h3>{slot.title}</h3>
-        {slot.links && (
-          <div className="slot-actions">
-            {slot.links.map((link) => (
-              <a href={link.href} key={link.href} target="_blank" rel="noreferrer">
-                {link.label} <ArrowIcon />
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-      <span className="slot-symbol" aria-hidden="true">
-        {slot.style === "design-slot" ? "✳" : "▶"}
-      </span>
-    </>
-  );
-  const className = `visual-slot ${slot.style}`;
-
-  return <article className={className}>{content}</article>;
-}
-
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {description && <p className="section-description">{description}</p>}
+    </div>
+  );
+}
+
+function BrandsMomPreview() {
+  return (
+    <div className="project-image-wrap brands-mom-preview" lang="ar" dir="rtl">
+      <div className="brands-mom-promo">
+        <span>توصيل مجاني للطلبات فوق ١٥٠٠ جنيه</span>
+        <span aria-hidden="true">✳</span>
+        <span>اختاري إطلالة ليكي وللصغيرين</span>
+      </div>
+      <div className="brands-mom-nav">
+        <Image
+          src="/AhmedEbeedy/brands-mom-logo.jpg"
+          alt="شعار أم البراندات Brands Mom"
+          width={52}
+          height={50}
+        />
+        <span className="brands-mom-cart">السلة <i>0</i></span>
+      </div>
+      <div className="brands-mom-hero">
+        <div className="brands-mom-copy">
+          <span>تفاصيل صغيرة، حكايات كبيرة</span>
+          <strong>حلوة إنتِ، <em>وأحلى سوا.</em></strong>
+          <small>اختاري قطع بتحبيها، واكتشفي إطلالات لطيفة ليكي ولأصغر حد في حياتك.</small>
+          <span className="brands-mom-button">اكتشفي المجموعة <i>←</i></span>
+        </div>
+        <div className="brands-mom-photo">
+          <Image
+            src="/AhmedEbeedy/brands-mom-cover.jpg"
+            alt="إطلالة من متجر أم البراندات"
+            width={1200}
+            height={798}
+          />
+        </div>
+      </div>
+      <span className="project-open"><ArrowIcon /></span>
     </div>
   );
 }
@@ -279,15 +307,21 @@ export default function HomePage() {
               target={project.href.startsWith("http") ? "_blank" : undefined}
               rel={project.href.startsWith("http") ? "noreferrer" : undefined}
             >
-              <div className="project-image-wrap">
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  className="project-image"
-                  sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                />
-                <span className="project-open"><ArrowIcon /></span>
-              </div>
+              {project.preview === "brands-mom" ? (
+                <BrandsMomPreview />
+              ) : (
+                <div className="project-image-wrap">
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    className="project-image"
+                    width={1200}
+                    height={798}
+                    sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  />
+                  <span className="project-open"><ArrowIcon /></span>
+                </div>
+              )}
               <div className="project-info">
                 <div>
                   <p className="project-type">{project.type}</p>
@@ -296,11 +330,18 @@ export default function HomePage() {
                 <span className="project-number">{project.number}</span>
               </div>
               <p className="project-description">{project.description}</p>
+              {project.tools && (
+                <div className="project-tools" aria-label="Tools used">
+                  {project.tools.map((tool) => <span key={tool}>{tool}</span>)}
+                </div>
+              )}
             </a>
           ))}
         </div>
-        <div className="visual-work-grid">
-          {visualSlots.map((slot) => <VisualSlot slot={slot} key={slot.title} />)}
+        <div className="creative-departments">
+          {creativeDepartments.map((department) => (
+            <PortfolioSlider {...department} key={department.title} />
+          ))}
         </div>
       </section>
 
