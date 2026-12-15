@@ -84,18 +84,24 @@ const creativeDepartments = [
     slides: [
       {
         label: "Video 01",
+        href: "https://drive.google.com/file/d/1FZU4j6b1AyvX-NGzszss9YOnWl1IBFXc/view?usp=drive_link",
+        embedUrl:
+          "https://drive.google.com/file/d/1FZU4j6b1AyvX-NGzszss9YOnWl1IBFXc/preview",
+      },
+      {
+        label: "Video 02",
         href: "https://drive.google.com/file/d/1d4escHuBgbYyMTcFnhgFpXdiXAel18l4/view?usp=drive_link",
         embedUrl:
           "https://drive.google.com/file/d/1d4escHuBgbYyMTcFnhgFpXdiXAel18l4/preview",
       },
       {
-        label: "Video 02",
+        label: "Video 03",
         href: "https://drive.google.com/file/d/1ViQGjBijQXV8fGOwI1TkNG47Dg5vK7Uu/view?usp=drive_link",
         embedUrl:
           "https://drive.google.com/file/d/1ViQGjBijQXV8fGOwI1TkNG47Dg5vK7Uu/preview",
       },
       {
-        label: "Video 03",
+        label: "Video 04",
         href: "https://drive.google.com/file/d/1nCCxgF0IHGdDDiOrEeLR2foDMwhFQBsM/view?usp=drive_link",
         embedUrl:
           "https://drive.google.com/file/d/1nCCxgF0IHGdDDiOrEeLR2foDMwhFQBsM/preview",
