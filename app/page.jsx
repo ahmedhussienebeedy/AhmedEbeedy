@@ -100,6 +100,12 @@ const creativeDepartments = [
         embedUrl:
           "https://drive.google.com/file/d/1nCCxgF0IHGdDDiOrEeLR2foDMwhFQBsM/preview",
       },
+      {
+        label: "Video 04",
+        href: "https://drive.google.com/file/d/1oPQQc2Kbygi1ID0dYTzue_p7LuWem68H/view?usp=drive_link",
+        embedUrl:
+          "https://drive.google.com/file/d/1oPQQc2Kbygi1ID0dYTzue_p7LuWem68H/preview",
+      },
     ],
   },
   {
